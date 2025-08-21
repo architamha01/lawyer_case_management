@@ -28,10 +28,10 @@
 </head>
 <body class="container mt-5">
 <h2 style="color: white; text-align: left;">Login</h2>
-<form method="POST">
-    <input type="text" name="username" class="form-control" placeholder="Username" required><br>
-    <input type="password" name="password" class="form-control" placeholder="Password" required><br>
-    <button class="btn btn-primary">Login</button>
+<form action="{{ url_for('login') }}" method="POST">
+    <input type="text" name="username" placeholder="Username" class="form-control" required><br>
+    <input type="password" name="password" placeholder="Password" class="form-control" required><br>
+    <button type="submit" class="btn btn-primary">Login</button>
 </form>
 <a href="{{ url_for('register') }}">Register here</a>
 </body>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Case Reminders</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+
+<h2>Reminders for Case: {{ case.title }}</h2>
+<p><strong>Client:</strong> {{ case.client_ref.name }}</p>
+
+<!-- Add Reminder Form -->
+<h4>Add New Reminder</h4>
+<form method="POST" action="{{ url_for('add_case_reminder', case_id=case.id) }}">
+    <input type="date" name="date" class="form-control" required><br>
+    <input type="text" name="title" placeholder="Title" class="form-control" required><br>
+    <textarea name="description" placeholder="Description" class="form-control" required></textarea><br>
+    <button class="btn btn-primary">Add Reminder</button>
+</form>
+
+<hr>
+<h4>Existing Reminders</h4>
+<ul>
+    {% for reminder in case.reminders %}
+    <li>
+        <strong>{{ reminder.title }}</strong> - {{ reminder.date.strftime("%Y-%m-%d") }}<br>
+        {{ reminder.description }}
+    </li>
+    {% else %}
+    <p>No reminders yet.</p>
+    {% endfor %}
+</ul>
+
+<a href="{{ url_for('view_case', case_id=case.id) }}" class="btn btn-secondary">Back to Case</a>
+
+</body>
+</html>

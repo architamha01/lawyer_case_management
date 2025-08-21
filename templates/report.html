@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Case Reports</title>
+</head>
+<body>
+    <h1>Case Reports</h1>
+
+    <nav>
+        <a href="/">Home</a> |
+        <a href="/cases">Cases</a> |
+        <a href="/reminders">Reminders</a> |
+        <a href="/report">Reports</a>
+    </nav>
+
+    <h2>Case Status Summary</h2>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Case ID</th>
+            <th>Client Name</th>
+            <th>Status</th>
+        </tr>
+        {% for case in cases %}
+        <tr>
+            <td>{{ case.id }}</td>
+           <td>{{ case.client.name }}</td>
+           <td>{{ case.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
